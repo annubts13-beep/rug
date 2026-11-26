@@ -154,3 +154,7 @@ Webhook payload: `{ "event": "appointment.created", "sentAt": "â€¦", "data": { â
 * Admin registration is limited to `ADMIN_EMAILS`. Passwords are hashed with bcrypt. Sessions use a signed httpOnly, SameSite=Lax cookie.
 * Public endpoints validate input, use a honeypot field and are rate limited per instance. For production, also enable the Vercel Firewall.
 * CSV export escapes formula characters to prevent spreadsheet injection.
+
+### Automatic migrations on deploy
+
+`npm run build` first runs `scripts/migrate.mjs`. When `SUPABASE_ACCESS_TOKEN` (a Supabase personal access token) is set on Vercel, it applies `supabase/schema.sql` and creates the pg_cron reminder job through the Supabase Management API on each production deploy. Both are idempotent. After the first successful deploy you can delete the token, and later deploys will skip the step.
