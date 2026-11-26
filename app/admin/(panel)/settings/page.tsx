@@ -35,6 +35,7 @@ export default function Settings() {
             {T('Admin name (used to sign follow-up emails)', 'adminName')}
             {T('Admin email (receives booking notifications and reminders)', 'adminEmail', 'email')}
             <p className="small muted">Who can log in is controlled by the ADMIN_EMAILS environment variable on Vercel.</p>
+            <PasswordForm onDone={toast.show} />
           </div>
         </div>
         <div className="box"><h3>Business information</h3>
@@ -75,5 +76,22 @@ export default function Settings() {
       </div>
       {toast.node}
     </>
+  )
+}
+
+function PasswordForm({ onDone }: { onDone: (m: string) => void }) {
+  const [cur, setCur] = useState('')
+  const [next, setNext] = useState('')
+  const [busy, setBusy] = useState(false)
+  return (
+    <div style={{ borderTop: '1px solid var(--line)', paddingTop: 14, display: 'grid', gap: 10 }}>
+      <div className="label" style={{ margin: 0 }}>Change password</div>
+      <input className="input" type="password" placeholder="Current password" value={cur} onChange={(e) => setCur(e.target.value)} autoComplete="current-password" />
+      <input className="input" type="password" placeholder="New password (8+ characters)" value={next} onChange={(e) => setNext(e.target.value)} autoComplete="new-password" />
+      <div><button className="btn btn-outline btn-sm" disabled={busy || !cur || next.length < 8} onClick={async () => {
+        setBusy(true)
+        try { await api('/api/admin/password', { method: 'POST', body: { current: cur, next } }); setCur(''); setNext(''); onDone('Password changed') } catch (e: any) { onDone(e.message) } finally { setBusy(false) }
+      }}>{busy ? 'Saving…' : 'Update password'}</button></div>
+    </div>
   )
 }
