@@ -22,8 +22,8 @@ export default function Overview() {
             <Kpi k="Upcoming appointments" v={data.appointments.upcoming} />
             <Kpi k="Completed appointments" v={data.appointments.completed} />
             <Kpi k="Cancelled appointments" v={data.appointments.cancelled} />
-            <Kpi k="Visitor → lead" v={`${data.conversion.visitorToLead}%`} d="leads ÷ unique visitors" />
-            <Kpi k="Lead → booking" v={`${data.conversion.leadToBooking}%`} d="booked calls ÷ leads" />
+            <Kpi k="Visitor → lead" v={`${data.conversion.visitorToLead}%`} d="tracked visitors who left details" />
+            <Kpi k="Lead → booking" v={`${data.conversion.leadToBooking}%`} d="leads who booked a call" />
             <Kpi k="Lead → customer" v={`${data.conversion.leadToCustomer}%`} d={`${data.leads.converted} converted`} />
           </div>
           <div className="grid2">
